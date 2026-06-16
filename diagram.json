@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Mustafa Ateş",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": -27.97,
+      "left": -154.58,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "gridPot",
+      "top": 344.3,
+      "left": -115.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "faultLed",
+      "top": 351.6,
+      "left": 90.2,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 270,
+      "left": 95,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 110,
+      "left": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+
+    [ "gridPot:SIG", "nucleo:PA0", "green", [] ],
+    [ "gridPot:VCC", "nucleo:3V3.2", "red", [] ],
+    [ "gridPot:GND", "nucleo:GND.5", "black", [] ],
+
+    [ "faultLed:A", "nucleo:PA5", "green", [] ],
+    [ "faultLed:C", "nucleo:GND.9", "black", [] ],
+
+    [ "buzzer1:1", "nucleo:PA6", "green", [] ],
+    [ "buzzer1:2", "nucleo:GND.9", "black", [] ],
+
+    [ "lcd1:VSS", "nucleo:GND.5", "black", [] ],
+    [ "lcd1:VDD", "nucleo:5V", "red", [] ],
+    [ "lcd1:V0", "nucleo:GND.5", "black", [] ],
+    [ "lcd1:RW", "nucleo:GND.5", "black", [] ],
+
+    [ "lcd1:RS", "nucleo:PA7", "green", [] ],
+    [ "lcd1:E", "nucleo:PA8", "green", [] ],
+    [ "lcd1:D4", "nucleo:PA9", "green", [] ],
+    [ "lcd1:D5", "nucleo:PA10", "green", [] ],
+    [ "lcd1:D6", "nucleo:PA11", "green", [] ],
+    [ "lcd1:D7", "nucleo:PA12", "green", [] ],
+
+    [ "lcd1:A", "nucleo:5V", "red", [] ],
+    [ "lcd1:K", "nucleo:GND.5", "black", [] ]
+  ],
+  "dependencies": {}
+}
